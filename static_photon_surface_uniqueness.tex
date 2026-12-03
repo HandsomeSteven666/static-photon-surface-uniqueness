@@ -1,0 +1,438 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Uniqueness of Connected Static Photon Surfaces Without an Equipotential Assumption},pdfauthor={Xiuzhi Yang}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Connected static photon surfaces}
+\fancyhead[R]{\small Preprint}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\nabla^2}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\ADM}{\operatorname{ADM}}
+\newcommand{\dd}{\,d}
+\newcommand{\av}[1]{\left\langle #1\right\rangle_\Sigma}
+\title{Uniqueness of Connected Static Photon Surfaces Without an Equipotential Assumption}
+\author{Xiuzhi Yang}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a four-dimensional, asymptotically flat, static vacuum exterior whose entire inner boundary is a smooth compact connected static photon surface. We prove Schwarzschild uniqueness without assuming that the lapse is constant on the boundary. The optical index form gives positivity of the outward normal lapse derivative and the relative homology condition needed for the argument. A Robinson-type divergence identity and two concavity estimates bound the boundary Willmore integral in the zero-mass conformal metric $((1+N)/2)^4g$. The boundary inequality of Hirsch, Miao and Tam supplies the opposite bound and its rigidity statement. Equality implies a boundary lapse of $1/\sqrt3$, and an exterior harmonic Dirichlet problem recovers the Schwarzschild metric for $r\geq 3m$.
+\end{abstract}
+
+\noindent\textbf{Disclosure.} ChatGPT assisted with the derivation. This preprint has not been peer reviewed.
+
+\section{Precise statement and conventions}
+The distinction between a static photon surface and an equipotential photon sphere is essential. The former is a timelike hypersurface invariant under the static time translations, with the property that any initially tangent null geodesic remains tangent. The latter additionally requires the lapse to be constant on the hypersurface. Yoshino proved perturbative uniqueness around Schwarzschild and asked about the corresponding nonperturbative question \cite[Section IV]{Yoshino2017}; see also \cite{Yoshino2023}. The global results of \cite{CCF,CCLPS} use an equipotential assumption for photon surfaces. Theorem~\ref{thm:main} derives equipotentiality for the connected four-dimensional static vacuum exterior specified below.
+
+\begin{theorem}\label{thm:main}
+Let $M$ be a connected smooth three-manifold with smooth, nonempty, compact, connected boundary $\Sigma$. Let $g$ and $N$ be smooth up to $\Sigma$, with $N>0$, and suppose
+\begin{equation}\label{eq:static}
+ \Hess_gN=N\Ric_g,\qquad \Delta_gN=0.
+\end{equation}
+Assume $(M,g)$ is complete as a manifold with boundary, has exactly one asymptotically flat end and no other ends, and $N$ tends to $1$ on that end. Use the standard static-vacuum asymptotics, with ADM mass $m$, namely
+\begin{equation}\label{eq:AF}
+ g_{ij}=\delta_{ij}+O_2(|x|^{-1}),\qquad
+ N=1-\frac{m}{|x|}+O_2(|x|^{-2}),\qquad m_{\ADM}(g)=m.
+\end{equation}
+If $\mathbb R\times\Sigma$ is a photon surface in
+\begin{equation}
+ (\mathbb R\times M,\;\mathbf g=-N^2dt^2+g),
+\end{equation}
+then $m>0$ and this spacetime is isometric to
+\begin{equation}\label{eq:conclusion}
+ -\left(1-\frac{2m}{r}\right)dt^2+
+ \left(1-\frac{2m}{r}\right)^{-1}dr^2+r^2g_{\mathbb S^2},
+ \qquad r\geq3m.
+\end{equation}
+In particular, $N|_\Sigma=1/\sqrt3$ and $|\Sigma|_g=36\pi m^2$.
+\end{theorem}
+
+Here completeness allows the specified smooth inner boundary; it excludes hidden singularities, removed points, or additional incomplete ends in the exterior. The normalization and equality of the lapse's asymptotic coefficient with the ADM mass in \eqref{eq:AF} are the usual static-vacuum mass convention; see the preliminaries of \cite{CCF,CCLPS}. No assumption of a regular foliation by lapse levels is made.
+
+Throughout, $\nu$ on $\Sigma$ points into $M$, toward the exterior, and
+\begin{equation}
+ A(X,Y)=g(\nabla_X\nu,Y),\qquad H=\operatorname{tr}_\sigma A,
+ \qquad \sigma=g|_{T\Sigma}.
+\end{equation}
+Mean curvature is the trace, not the average of the principal curvatures. Thus a Euclidean sphere with its radially outward normal has $H=2/r$. The outward normal of a truncated exterior on its inner boundary is $-\nu$.
+
+\begin{remark}[Scope]
+The theorem concerns a single connected, static photon boundary in $3+1$ dimensions. It does not assert a classification for several disconnected inner photon boundaries, time-dependent photon surfaces, electrovacuum, nonzero cosmological constant, or higher dimension. These are different statements. In the connected exterior problem, no boundary equipotentiality, spherical topology, simple connectivity, outer-minimizing property, or inverse-mean-curvature foliation is assumed.
+\end{remark}
+
+\section{Photon boundary equations}
+The null-geodesic definition of a photon surface is equivalent to total umbilicity \cite{CVE}. Let $p$ be its induced Lorentzian metric and $\Theta$ its second fundamental form. Write $\Theta=\lambda p$. The ambient spacetime is Ricci-flat by \eqref{eq:static}. Contracted Codazzi on the three-dimensional hypersurface gives
+\begin{equation}
+ 0=\nabla^a\Theta_{ab}-\nabla_b\operatorname{tr}_p\Theta
+   =-2\nabla_b\lambda.
+\end{equation}
+Connectedness makes $\lambda$ constant. The spatial and temporal components of $\Theta=\lambda p$ give
+\begin{equation}\label{eq:boundary}
+ A=\lambda\sigma,\qquad H=2\lambda,\qquad \nu(N)=\lambda N.
+\end{equation}
+For the temporal component, $\Theta_{tt}=-N\nu(N)$ and $p_{tt}=-N^2$. None of these equations implies boundary equipotentiality by itself.
+
+\section{Optical geometry: positivity and topology}
+Define the optical metric and logarithmic lapse by
+\begin{equation}\label{eq:optical}
+ h=N^{-2}g,\qquad u=\log N.
+\end{equation}
+The static equations and conformal change formula give
+\begin{equation}\label{eq:optRic}
+ \Ric_h=2\Hess_hu-2\,du\otimes du.
+\end{equation}
+For any surface with $g$-unit normal $\eta$, its corresponding $h$-unit normal is $N\eta$, and
+\begin{equation}\label{eq:meanchange}
+ H_h=NH_g-2\eta(N).
+\end{equation}
+In particular \eqref{eq:boundary} makes $\Sigma$ totally geodesic in $h$.
+
+Since $N$ is positive on the compact part of $M$ and tends to $1$, it is globally bounded above and away from zero. Hence $h$ and $g$ are uniformly equivalent and $h$ is complete up to its boundary. The same holds for the lifted metric on the universal cover.
+
+\subsection{A minimizing geodesic avoids the optical boundary}
+We record the regularity point needed below. In optical Gaussian boundary coordinates the tangential metric has zero first normal derivative, because $\Sigma$ is totally geodesic. Reflection across the boundary gives a $C^2$ doubled metric. A path in the double can be folded into either half without increasing its length. Consequently a minimizing path between points in one half is also minimizing in the double. It is therefore an ordinary geodesic there.
+
+If such a geodesic, with interior endpoints, met the seam transversely, it would leave the chosen half. If it met the seam tangentially, the totally geodesic property and uniqueness of the geodesic equation would force it to remain in the seam. Neither is possible. Thus it avoids the boundary. The same argument excludes any further boundary contact for a minimizing geodesic starting normally from the boundary.
+
+\subsection{The index calculation}
+Let $\gamma:[0,L]\to M$ be an $h$-unit-speed minimizing geodesic between two compact endpoint surfaces, perpendicular to each at the endpoints. Let $E_1,E_2$ be parallel $h$-orthonormal fields perpendicular to $\dot\gamma$, and put
+\begin{equation}
+ f=e^{-u}=N^{-1},\qquad V_i=fE_i.
+\end{equation}
+Primes in the next computation mean derivatives along $\gamma$. By \eqref{eq:optRic},
+\begin{align}\label{eq:indexbulk}
+ \int_0^L\left(2(f')^2-\Ric_h(\dot\gamma,\dot\gamma)f^2\right)\dd s
+ &=\int_0^L(4(u')^2-2u'')f^2\dd s\notag\\
+ &=-2[u'f^2]_0^L.
+\end{align}
+The sum of the free-endpoint index forms is this integral plus the two endpoint shape terms. It must be nonnegative for a length-minimizing geodesic. Our sign convention for these terms is checked explicitly in both applications below.
+
+\begin{lemma}\label{lem:positive}
+The constant $\lambda$ in \eqref{eq:boundary} is positive. Moreover $0<N<1$ on $M$, including its boundary, and $m>0$.
+\end{lemma}
+\begin{proof}
+Choose a large coordinate sphere $S_R$ whose radially outward $g$-mean curvature is positive. A shortest optical path from $\Sigma$ to $S_R$ exists: a complete locally compact length space is proper, and both endpoint sets are compact. Its initial tangent is $N\nu$ and its terminal tangent is the outward optical normal of $S_R$. The initial optical shape term is zero. At the final endpoint the shape term is $-f(L)^2H_h(S_R)$. Since
+\begin{equation}
+ u'(0)=\nu(N)=\lambda N(0),\qquad
+ u'(L)=\nu_R(N),
+\end{equation}
+equations \eqref{eq:indexbulk} and \eqref{eq:meanchange} give
+\begin{equation}\label{eq:positiveindex}
+ 0\leq\sum_{i=1}^2I(V_i,V_i)
+ =\frac{2\lambda}{N(0)}-\frac{H_g(S_R)}{N(L)}.
+\end{equation}
+Thus $\lambda>0$.
+
+The maximum principle, $N\to1$, and $\nu(N)=\lambda N>0$ exclude a maximum at the inner boundary with value at least $1$; an interior maximum is excluded by the strong maximum principle. Therefore $N<1$. Integrating $\Delta_gN=0$ over a truncated exterior and using \eqref{eq:AF} yields
+\begin{equation}\label{eq:massflux}
+ 4\pi m=\int_\Sigma\nu(N)\dd A
+ =\lambda\int_\Sigma N\dd A>0.
+\end{equation}
+\end{proof}
+
+\begin{lemma}\label{lem:topology}
+$M$ is simply connected and orientable, and
+\begin{equation}\label{eq:H2}
+ H_2(M,\Sigma;\mathbb Z)=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose $\pi_1(M)$ is nontrivial. The asymptotically flat end is diffeomorphic to $\mathbb S^2\times[R,\infty)$ and is simply connected. Its preimage in the universal cover therefore has at least two components, each a single-sheeted isometric copy of that end. Each is separated from the rest of the cover by a compact lifted coordinate sphere.
+
+Choose large spheres $S_0,S_1$ in two distinct such lifts, with positive radially outward $g$-mean curvatures. The optical universal cover is a complete locally compact length space, so a shortest path between these compact spheres exists. By the preceding doubling argument it does not touch the lifted physical boundary. A minimizing segment cannot meet either sphere at an interior parameter value: the subsegment from the last encounter with $S_0$, or to the first encounter with $S_1$, would be shorter. Because the two lifted ends are distinct, an initial direction into the first end or a terminal approach from the far side of the second sphere would force such a repeated intersection. Thus it leaves $S_0$ toward the core and reaches $S_1$ toward its end.
+
+Let $\nu_0,\nu_1$ be the $g$-normals pointing into the corresponding asymptotic ends. Then
+\begin{equation}
+ \dot\gamma(0)=-N(0)\nu_0,\qquad
+ \dot\gamma(L)=N(L)\nu_1,
+\end{equation}
+so $u'(0)=-\nu_0(N)$ and $u'(L)=\nu_1(N)$. The endpoint shape terms are
+\begin{equation}
+ -f(0)^2H_h(S_0)-f(L)^2H_h(S_1).
+\end{equation}
+Using \eqref{eq:indexbulk} and \eqref{eq:meanchange}, all normal lapse derivatives cancel:
+\begin{equation}\label{eq:topindex}
+ 0\leq\sum_{i=1}^2I(V_i,V_i)
+ =-\frac{H_g(S_0)}{N(0)}-\frac{H_g(S_1)}{N(L)}<0.
+\end{equation}
+This contradiction proves simple connectivity, hence orientability.
+
+Let $W$ be a compact truncation with $\partial W=\Sigma\sqcup S_\infty$. It is a deformation retract of $M$ and is simply connected. Poincar\'e--Lefschetz duality for the partition of its boundary gives
+\begin{equation}
+ H_2(W,\Sigma;\mathbb Z)\cong H^1(W,S_\infty;\mathbb Z).
+\end{equation}
+The latter group is zero by the long exact cohomology sequence: the map $H^0(W)\to H^0(S_\infty)$ is an isomorphism and $H^1(W)=0$. This proves \eqref{eq:H2}.
+\end{proof}
+
+\section{The boundary Gauss identity}
+Taking the trace of the static equation gives $\Scal_g=0$. The hypersurface Laplacian formula and \eqref{eq:boundary} give
+\begin{equation}\label{eq:normalhess}
+ \Hess_gN(\nu,\nu)=-\Delta_\Sigma N-H\nu(N)
+ =-\Delta_\Sigma N-2\lambda^2N.
+\end{equation}
+The Gauss equation therefore becomes
+\begin{equation}\label{eq:gauss}
+ K_\sigma=-\Ric_g(\nu,\nu)+\lambda^2
+ =3\lambda^2+\frac{\Delta_\Sigma N}{N}.
+\end{equation}
+Writing
+\begin{equation}
+ A_0=|\Sigma|_g,\qquad
+ \mathcal E=\int_\Sigma|D_\Sigma\log N|^2\dd A,
+\end{equation}
+integration by parts and Gauss--Bonnet imply
+\begin{equation}
+ 2\pi\chi(\Sigma)=3\lambda^2A_0+\mathcal E>0.
+\end{equation}
+The connected orientable surface is thus a two-sphere, and
+\begin{equation}\label{eq:defect}
+ \boxed{\;3\lambda^2A_0+\mathcal E=4\pi.\;}
+\end{equation}
+In particular $\lambda^2A_0\leq4\pi/3$. Equality is equivalent to $N$ being constant on $\Sigma$. The nonnegative defect $\mathcal E$ must be retained until rigidity is proved.
+
+\section{A divergence identity and the mean lapse bound}
+Set $W_N=|\nabla N|_g^2$ and $s=1-N^2>0$. Define
+\begin{align}
+ B&=\Hess_gN+\frac{6N}{1-N^2}
+ \left(dN\otimes dN-\frac{W_N}{3}g\right),\label{eq:B}\\
+ X&=\frac{\nabla W_N}{N(1-N^2)^2}
+   +\frac{8W_N\nabla N}{(1-N^2)^3}.\label{eq:X}
+\end{align}
+
+\begin{lemma}\label{lem:Robinson}
+Every point of $M$, including critical points of $N$, satisfies
+\begin{equation}\label{eq:Robinson}
+ \boxed{\;\Div_gX=\frac{2}{N(1-N^2)^2}|B|_g^2\geq0.\;}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Bochner's formula and the static equations give
+\begin{equation}
+ \Delta_gW_N=2|\Hess_gN|^2+N^{-1}\langle\nabla N,\nabla W_N\rangle.
+\end{equation}
+For $a(N)=N^{-1}(1-N^2)^{-2}$ and $b(N)=8(1-N^2)^{-3}$,
+\begin{equation}
+ \Div X=2a|\Hess N|^2+(a/N+a'+b)\langle\nabla N,\nabla W_N\rangle+b'W_N^2.
+\end{equation}
+The two coefficients are $a/N+a'+b=12(1-N^2)^{-3}$ and $b'=48N(1-N^2)^{-4}$. Since $\Delta N=0$, the Hessian is trace-free. Also
+\begin{equation}
+ \left|dN\otimes dN-\frac{W_N}{3}g\right|^2=\frac23W_N^2,
+ \qquad
+ \langle\nabla N,\nabla W_N\rangle=2\Hess N(\nabla N,\nabla N).
+\end{equation}
+Completing the square gives \eqref{eq:Robinson}. No denominator involves $W_N$, so there is no critical-point excision issue. This is a particular Robinson-type identity; compare \cite[Theorem 1.5]{CCLPS}.
+\end{proof}
+
+For any tangent vector $Y$ on $\Sigma$, \eqref{eq:boundary} gives
+\begin{equation}
+ \Hess_gN(\nu,Y)=Y(\nu N)-A(Y,D_\Sigma N)=0.
+\end{equation}
+Consequently \eqref{eq:normalhess} implies
+\begin{equation}
+ \nu(W_N)=-2\lambda N\Delta_\Sigma N-4\lambda^3N^2.
+\end{equation}
+Substitute this and $W_N=\lambda^2N^2+|D_\Sigma N|^2$ in \eqref{eq:X}. Integrating on the closed boundary, including the integration-by-parts contribution of $\Delta_\Sigma N$, gives
+\begin{align}\label{eq:boundaryflux}
+ \int_\Sigma\langle X,\nu\rangle\dd A
+ &=-4\lambda^3\int_\Sigma
+ \frac{N(1-3N^2)}{(1-N^2)^3}\dd A\notag\\
+ &\quad+16\lambda\int_\Sigma
+ \frac{N|D_\Sigma N|^2}{(1-N^2)^3}\dd A.
+\end{align}
+Here the direct tangential-gradient term contributes $8\lambda$, and integration by parts contributes another $8\lambda$.
+
+By $m>0$ and \eqref{eq:AF}, $1-N^2=2m/r+O_2(r^{-2})$ and $X=O(r^{-3})$. Its flux through coordinate spheres tends to zero. The outward normal at the inner boundary is $-\nu$, so \eqref{eq:Robinson} and \eqref{eq:boundaryflux} imply
+\begin{equation}\label{eq:hineq}
+ \lambda^2\int_\Sigma\frac{N(1-3N^2)}{(1-N^2)^3}\dd A
+ \geq4\int_\Sigma\frac{N|D_\Sigma N|^2}{(1-N^2)^3}\dd A\geq0.
+\end{equation}
+The limiting divergence integral is justified by nonnegativity and the convergent boundary fluxes on compact exhaustions.
+
+Define $\av{F}=A_0^{-1}\int_\Sigma F\dd A$ and
+\begin{equation}
+ q(t)=\frac{t(1-3t^2)}{(1-t^2)^3},\qquad 0<t<1.
+\end{equation}
+A direct differentiation gives
+\begin{equation}
+ q''(t)=-\frac{12t^3(5+3t^2)}{(1-t^2)^5}<0.
+\end{equation}
+Jensen's inequality and \eqref{eq:hineq} give
+\begin{equation}
+ q(\av{N})\geq\av{q(N)}\geq0.
+\end{equation}
+Since $q(t)\geq0$ precisely when $t\leq1/\sqrt3$, we obtain
+\begin{equation}\label{eq:meanbound}
+ \boxed{\;\av{N}\leq\frac1{\sqrt3}.\;}
+\end{equation}
+The inequality is strict if $N$ is nonconstant on the boundary.
+
+\begin{corollary}[A useful check, not the final rigidity argument]
+If $r_A=\sqrt{A_0/(4\pi)}$, then $m\leq r_A/3$. Indeed,
+\begin{equation}
+ \frac{m}{r_A}=\lambda r_A\av{N}\leq\frac13
+\end{equation}
+by \eqref{eq:defect}, \eqref{eq:massflux}, and \eqref{eq:meanbound}. This alone is not a uniqueness proof; the conformal boundary estimate below supplies the required global rigidity.
+\end{corollary}
+
+\section{The zero-mass conformal metric and its Willmore bound}
+Put
+\begin{equation}\label{eq:gplus}
+ \phi=\frac{1+N}{2},\qquad g_+=\phi^4g.
+\end{equation}
+Since $\Delta_g\phi=0$ and $\Scal_g=0$, the scalar-curvature transformation law gives
+\begin{equation}
+ \Scal_{g_+}=\phi^{-5}(-8\Delta_g\phi+\Scal_g\phi)=0.
+\end{equation}
+The factor is bounded above and away from zero, so completeness up to the boundary is preserved. Moreover $\phi=1-m/(2r)+O_2(r^{-2})$, and the conformal ADM transformation gives
+\begin{equation}\label{eq:zeromass}
+ m_{\ADM}(g_+)=m+2(-m/2)=0.
+\end{equation}
+The boundary is unchanged as a topological manifold and still satisfies \eqref{eq:H2}.
+
+For the normal pointing into $M$, the transformed mean curvature and area element are
+\begin{equation}
+ H_+=\phi^{-2}\left(H+4\frac{\nu\phi}{\phi}\right)
+ =2\lambda\phi^{-2}\frac{1+3N}{1+N},\qquad
+ dA_+=\phi^4dA.
+\end{equation}
+Thus
+\begin{equation}\label{eq:willmoreexpression}
+ \int_\Sigma H_+^2\dd A_+
+ =4\lambda^2\int_\Sigma k(N)\dd A,
+ \qquad k(t)=\left(\frac{1+3t}{1+t}\right)^2.
+\end{equation}
+On $(0,1)$,
+\begin{equation}
+ k'(t)=\frac{4(1+3t)}{(1+t)^3}>0,\qquad
+ k''(t)=-\frac{24t}{(1+t)^4}<0,\qquad
+ k(1/\sqrt3)=3.
+\end{equation}
+A second application of Jensen, followed by \eqref{eq:meanbound} and \eqref{eq:defect}, now yields
+\begin{equation}\label{eq:willmorebound}
+ \boxed{\;
+ \int_\Sigma H_+^2\dd A_+
+ \leq4\lambda^2A_0k(\av{N})
+ \leq12\lambda^2A_0
+ \leq16\pi.\;}
+\end{equation}
+This is an estimate for the boundary of the conformal zero-mass exterior. It does not use an outer-minimizing property in either metric.
+Keeping the defect in \eqref{eq:defect} gives the sharper and particularly useful form
+\begin{equation}\label{eq:quantitativedefect}
+ \mathcal W_+:=\frac1{16\pi}\int_\Sigma H_+^2\dd A_+
+ \leq1-\frac{\mathcal E}{4\pi}.
+\end{equation}
+
+\section{Global rigidity and explicit recovery}
+Apply Hirsch, Miao and Tam \cite[Corollary 5.1, equation (5.6)]{HMT} to $(M,g_+)$ with $p=2$. Lemma~\ref{lem:topology} gives orientability and $H_2(M,\Sigma;\mathbb Z)=0$. The metric $g_+$ is complete with smooth connected compact boundary and has one asymptotically flat end of order $O_2(r^{-1})$, which meets the decay in \cite[equation (1.2)]{HMT}. Its scalar curvature is zero. Using $m_{\ADM}(g_+)=0$ from \eqref{eq:zeromass}, that inequality reads
+\begin{equation}\label{eq:HMT-bound}
+ 1\leq \frac{\bigl(\sqrt{\mathcal W_+}+\sqrt{\mathcal W_++3}\bigr)^2}{9}.
+\end{equation}
+The right-hand side is strictly increasing for $\mathcal W_+\geq0$ and equals one at $\mathcal W_+=1$. In particular $\mathcal W_+\geq1$. The area outer-minimizing assumption used for the separate estimate (5.7) of \cite{HMT} is not required for (5.6).
+
+Combining this lower bound with \eqref{eq:quantitativedefect} gives
+\begin{equation}\label{eq:closedchain}
+ \boxed{\;1\leq\mathcal W_+\leq1-\frac{\mathcal E}{4\pi}\leq1.\;}
+\end{equation}
+Hence $\mathcal E=0$ and $N|_\Sigma=N_0$ is constant. Equality in \eqref{eq:willmorebound} and strict monotonicity of $k$ give
+\begin{equation}\label{eq:N0}
+ N_0=\frac1{\sqrt3}.
+\end{equation}
+Equality also holds in \eqref{eq:HMT-bound}; the rigidity assertion of \cite[Corollary 5.1]{HMT} therefore gives a Euclidean round-ball exterior.
+
+Identify $(M,g_+)$ with $(\{\rho\geq R\},\delta)$, where $\rho$ is Euclidean distance from the center of the boundary sphere. Set
+\begin{equation}
+ w=\phi^{-1}=\frac2{1+N}.
+\end{equation}
+Then $g=w^4\delta$ and $\Scal_g=0$ implies $\Delta_\delta w=0$. The boundary and asymptotic values are
+\begin{equation}
+ w(R)=\frac2{1+1/\sqrt3}=3-\sqrt3,\qquad w\longrightarrow1.
+\end{equation}
+Uniqueness of the bounded exterior harmonic Dirichlet problem gives
+\begin{equation}
+ w=1+\frac b\rho,\qquad b=(2-\sqrt3)R>0.
+\end{equation}
+The mass is $m=2b$, and
+\begin{equation}\label{eq:isotropic}
+ g=\left(1+\frac{m}{2\rho}\right)^4\delta,\qquad
+ N=\frac{1-m/(2\rho)}{1+m/(2\rho)}.
+\end{equation}
+These are the Schwarzschild spatial metric and normalized lapse in isotropic coordinates. Since $R=(2+\sqrt3)b$,
+\begin{equation}
+ r\big|_\Sigma=R\left(1+\frac bR\right)^2=6b=3m.
+\end{equation}
+Changing to the areal radius $r=\rho(1+b/\rho)^2$ gives \eqref{eq:conclusion} and completes the proof of Theorem \ref{thm:main}.
+
+\section{Dependency and assumption audit}
+\begin{longtable}{@{}p{0.29\textwidth}p{0.65\textwidth}@{}}
+\toprule
+Potential hidden assumption & How it is handled \\
+\midrule
+\endhead
+Boundary lapse constant & Not assumed. It follows from the equality chain \eqref{eq:closedchain}. \\
+Positive mass or outward direction & Derived in Lemma \ref{lem:positive}; the optical index argument does not assume a lapse level set. \\
+Spherical topology & Derived from \eqref{eq:gauss} and Gauss--Bonnet after orientability is established. \\
+Simple connectivity / relative homology & Derived in Lemma \ref{lem:topology}; the universal-cover argument includes boundary avoidance and endpoint signs. \\
+Outer-minimizing boundary & Not used. The proof applies equation (5.6) of \cite{HMT}, not the Hawking-mass comparison (5.7). \\
+No critical points of $N$ & Not needed. The divergence field \eqref{eq:X} has no division by $|\nabla N|$. \\
+Completeness of a conformal metric & Both conformal factors are globally bounded above and away from zero. \\
+Asymptotic boundary terms & The lapse flux is $4\pi m$; the Robinson field flux tends to zero because $X=O(r^{-3})$. These two fluxes are not confused. \\
+Known photon-sphere uniqueness & Not used in the final step. Equation \eqref{eq:isotropic} follows directly from a Euclidean harmonic Dirichlet problem. \\
+\bottomrule
+\end{longtable}
+
+The companion script \texttt{verify\_photon\_identities.py} checks algebraic identities and constants with exact symbolic arithmetic. It does not verify the geometric or elliptic arguments.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{CVE}
+C.-M. Claudel, K. S. Virbhadra and G. F. R. Ellis,
+\emph{The geometry of photon surfaces}, J. Math. Phys. \textbf{42} (2001), 818--838.
+\href{https://arxiv.org/abs/gr-qc/0005050}{arXiv:gr-qc/0005050}.
+
+\bibitem{Yoshino2017}
+H. Yoshino, \emph{Uniqueness of static photon surfaces: Perturbative approach},
+Phys. Rev. D \textbf{95} (2017), 044047.
+\href{https://doi.org/10.1103/PhysRevD.95.044047}{doi:10.1103/PhysRevD.95.044047};
+\href{https://arxiv.org/abs/1607.07133}{arXiv:1607.07133}.
+
+\bibitem{Yoshino2023}
+H. Yoshino, \emph{Distorted static photon surfaces in perturbed Reissner--Nordstr\"om spacetimes},
+\href{https://arxiv.org/abs/2309.14318}{arXiv:2309.14318} (2023).
+
+\bibitem{CCF}
+C. Cederbaum, A. Cogo and A. Fehrenbach,
+\emph{Uniqueness of equipotential photon surfaces in 4-dimensional static vacuum asymptotically flat spacetimes for positive, negative, and zero mass---and a new partial proof of the Willmore inequality},
+J. Math. Phys. \textbf{66} (2025), 052504.
+\href{https://arxiv.org/abs/2407.21522}{arXiv:2407.21522}; version 2 consulted.
+
+\bibitem{CCLPS}
+C. Cederbaum, A. Cogo, B. Leandro and J. P. dos Santos,
+\emph{Uniqueness of static vacuum asymptotically flat black holes and equipotential photon surfaces in $n+1$ dimensions \`a la Robinson},
+\href{https://arxiv.org/abs/2403.14422}{arXiv:2403.14422}; version 2 consulted, especially Theorem 1.5.
+
+\bibitem{HMT}
+S. Hirsch, P. Miao and L.-F. Tam,
+\emph{Monotone quantities of $p$-harmonic functions and their applications},
+Pure Appl. Math. Q. \textbf{20} (2024), no. 2, 599--644.
+\href{https://doi.org/10.4310/PAMQ.2024.v20.n2.a1}{doi:10.4310/PAMQ.2024.v20.n2.a1};
+\href{https://arxiv.org/abs/2211.06939}{arXiv:2211.06939}.
+\end{thebibliography}
+\endgroup
+\end{document}
