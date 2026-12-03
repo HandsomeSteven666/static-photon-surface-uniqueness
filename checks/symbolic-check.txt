@@ -1,0 +1,3 @@
+PASS: all exact algebra identities and constants checked.
+Scope: symbolic algebra only; geometric lemmas and the cited rigidity theorem require mathematical review.
+PASS: the zero-mass boundary inequality is saturated at Wplus=1.
